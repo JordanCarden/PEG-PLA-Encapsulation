@@ -20,19 +20,24 @@ cd ..
 
 The scripts write `generated.itp`, the parameterized `res.itp`, `res.gro`, `molecule.png` and `molecule_3d.html` in the builder directory. Ring sizes and fixed bead counts can be specified with `--n3`, `--n4`, `--n5`, `--n6` and `--bead-weights`. See the [builder instructions](cg_builder/README.md) for details.
 
-## Reproduce Figure 2b
+## Evaluate EE prediction models
 
-Run from the repository root with Python 3.12. The following commands use a Linux shell. Evaluation reads the archived predictions and requires no training or GPU.
+Set up a Python 3.12 environment from the repository root (Linux):
 
 ```bash
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+```
+
+Reconstruct the molecular graphs and verify the dataset and cross-validation splits, then evaluate the archived out-of-fold predictions:
+
+```bash
 python -m ee.data
 python -m ee.evaluate
 ```
 
-The first module reconstructs the graphs, verifies the 23 descriptors in Table S1 and checks all five splits. Some inner strata have fewer than ten members, so scikit-learn may warn during split reconstruction. The second module writes fold means and sample standard deviations for MAE, RMSE and R² to `runs/performance.csv`, along with size counts, Spearman correlations, descriptor importance and first-shell motif summaries. Use `--output DIR` to redirect analysis or training outputs.
+The evaluation reports the mean and sample standard deviation of MAE, RMSE and R² across the five test folds and saves the results to `runs/performance.csv`. It also generates descriptor correlations and attribution summaries. Use `--output DIR` to specify the output directory. Evaluation runs on a CPU without retraining the models.
 
 | Model | Mean MAE | Mean R² |
 |---|---:|---:|
