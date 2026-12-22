@@ -57,7 +57,7 @@ python -m ee.interpret predict runs/itp/HEaSC00432.itp
 python -m ee.interpret verify
 ```
 
-Replace the example with one or more compatible Martini ITP paths. Use the example's `[ atoms ]` and `[ bonds ]` format, consecutive one-based atom indices, explicit charge and mass, and bond function, length and force constant. Bead types must occur in [the vocabulary](data/bead_type_to_id.json). The parser expects self-contained files without preprocessor directives. The study covers molecules with 1–15 beads under the paper's simulation conditions.
+Replace the example with one or more compatible Martini ITP paths. Use the example's `[ atoms ]` and `[ bonds ]` format, consecutive one-based atom indices, explicit charge and mass, and bond function, length and force constant. Bead types must occur in [the vocabulary](data/bead_type_to_id.json). The parser expects self-contained files without preprocessor directives. The study covers molecules with 1–15 beads under the PEG–PLA simulation conditions used in this study.
 
 Each checkpoint uses normalization fitted on its own training subset. `predict.csv` contains five predictions per molecule, one per fold model. Average these for an ensemble estimate. For an unbiased comparison on study molecules use `verify.csv`, which uses only the model that held each graph out.
 
@@ -81,8 +81,8 @@ python -m ee.interpret pairs
 python -m ee.interpret beads
 ```
 
-- **MLP** writes `mlp.csv` with one signed SHAP value per descriptor and held-out graph. SI S6.4.1 uses one configuration (trial 25, lowest mean inner MAE) fitted separately in each fold. Figure 2b selects a configuration per fold.
-- **Pairs** writes `pairs.csv` for the six Figure 3 molecules, averaging predictions and bead contributions across the five models.
+- **MLP** writes `mlp.csv` with one signed SHAP value per descriptor and held-out graph. The SHAP analysis uses one configuration (trial 25, lowest mean inner MAE) fitted separately in each fold. EE model evaluation selects a configuration per fold.
+- **Pairs** writes `pairs.csv` for the six selected molecular examples, averaging predictions and bead contributions across the five models.
 - **Beads** writes `beads.csv` for all 1,200 held-out graphs. Exact enumeration scales as 2ⁿ for n beads. The signed values sum to predicted EE minus the fully masked baseline. Graph connectivity and global features stay fixed during masking.
 
 ## Predict molecular log P with a single GNN
@@ -91,7 +91,7 @@ The [log P model](logp) uses the corrected v7 group-mean log P values of the 1,2
 
 The hyperparameter search compared four candidate configurations using five fixed folds (840 training, 120 validation and 240 held-out graphs per fold). The [fold assignments](logp/fixed_original_folds) are provided separately from the EE-model folds. The configuration with the lowest mean inner-validation MAE used Huber loss (delta = 1), dropout 0.2, batch size 32, Adam learning rate 0.001 and weight decay 0.00001. Training used at most 180 epochs with validation-MAE checkpoint selection and early stopping. The deployment checkpoint was fitted to all 1,200 graphs for 34 epochs, based on the median selected epoch across folds.
 
-### Five-fold predictive performance (Figure S7)
+### Five-fold predictive performance
 
 The following metrics are calculated from the pooled out-of-fold predictions, with one prediction from a held-out model per graph.
 
@@ -154,5 +154,5 @@ python -m ee.evaluate --logp data/logP.csv --errors data/errors.csv
 
 ### Spatial distributions and interaction energies
 
-- **Figure 4b** — [Selected graph groups](results/spatial/selected_624_graph_groups.csv), [regional radial probability distributions](results/spatial/mean_radial_profiles_by_logP_region.csv) and [summary](results/spatial/radial_profile_summary.csv). Graph groups with EE > 0.8 were selected using the corrected v7 dataset. Member profiles were averaged within each identical graph group before averaging the groups within each hydrophobicity region (log P < −2, −2 ≤ log P ≤ 3, and log P > 3). The three regions contain 13, 376 and 235 graph groups, respectively.
-- **Figure S6** — [Normalized energies by graph group](results/interaction_energy/figure_S6_plotting_data.csv), [smoothed trends](results/interaction_energy/figure_S6_smoothed_trends.csv) and [Spearman correlations](results/interaction_energy/figure_S6_spearman.csv). Each signed interaction energy is divided by the number of CG beads in the solute and averaged over members of the corresponding graph group. The Spearman correlations with log P are −0.668, −0.549 and −0.420 for PLA–solute, PEG–solute and solute–solute, respectively.
+- **Radial probability distributions** — [Selected graph groups](results/spatial/selected_624_graph_groups.csv), [regional radial probability distributions](results/spatial/mean_radial_profiles_by_logP_region.csv) and [summary](results/spatial/radial_profile_summary.csv). Graph groups with EE > 0.8 were selected using the corrected v7 dataset. Member profiles were averaged within each identical graph group before averaging the groups within each hydrophobicity region (log P < −2, −2 ≤ log P ≤ 3, and log P > 3). The three regions contain 13, 376 and 235 graph groups, respectively.
+- **Normalized interaction energies** — [Normalized energies by graph group](results/interaction_energy/figure_S6_plotting_data.csv), [smoothed trends](results/interaction_energy/figure_S6_smoothed_trends.csv) and [Spearman correlations](results/interaction_energy/figure_S6_spearman.csv). Each signed interaction energy is divided by the number of CG beads in the solute and averaged over members of the corresponding graph group. The Spearman correlations with log P are −0.668, −0.549 and −0.420 for PLA–solute, PEG–solute and solute–solute, respectively.
