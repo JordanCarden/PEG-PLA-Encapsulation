@@ -39,7 +39,10 @@ def bootstrap(nodes, key):
 
 
 def read_input(path, column):
-    source = pd.read_csv(path).set_index("molecule", verify_integrity=True)[column]
+    source = pd.read_csv(path)
+    if column == "logP" and "molecule" not in source.columns:
+        source = source.rename(columns={"compound": "molecule"})
+    source = source.set_index("molecule", verify_integrity=True)[column]
     groups = pd.read_csv(DATA / "groups.csv").set_index("compound").graph_group
     if set(source.index) != set(groups.index) or not np.isfinite(source).all():
         raise ValueError(f"Supply a finite {column} for each of the 1,295 molecules")
@@ -86,7 +89,7 @@ def hydrophobicity(path, frame, shap, nodes, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--logp", type=Path, help="CSV with molecule and logP")
+    parser.add_argument("--logp", type=Path, help="CSV with compound (or molecule) and logP")
     parser.add_argument("--errors", type=Path, help="CSV with molecule and EE_SE")
     parser.add_argument("--output", type=Path, default=Path("runs"))
     args = parser.parse_args()

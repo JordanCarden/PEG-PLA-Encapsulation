@@ -137,7 +137,7 @@ Use compatible Martini ITP files and the trained [bead vocabulary](logp/results/
 | [Checkpoints](checkpoints) | Five EC-MPNN state dictionaries, one per outer fold. |
 | [v7 molecular dataset](data/logP_all_v7.csv) | Corrected log P and EE for all 1,295 molecular records. |
 | [v7 graph-group dataset](data/logP_all_v7_1200_graph_groups.csv) | Mean log P and EE for each of the 1,200 graph groups, representative compound and number of members. |
-| [Log P input](data/logP.csv) and [EE standard errors](data/errors.csv) | Per-molecule values in the input format used by the EE evaluation script. |
+| [EE standard errors](data/errors.csv) | Per-molecule EE standard errors in the input format used by the EE evaluation script. |
 | [Radial probability profiles](data/radial_profiles_high_EE_v7.zip) | Original trajectory-averaged radial profiles for the 630 member molecules of the 624 highly encapsulated graph groups. |
 | [Interaction energies](data/interaction_energies_v7.csv) | Signed mean, SD and SEM for PLA–solute, PEG–solute, solute–water and solute–solute LJ interaction energies for all 1,295 molecular records. Energy units are kJ/mol and time units are ps; the averages cover the final 250 ns. |
 
@@ -146,10 +146,10 @@ Use compatible Martini ITP files and the trained [bead vocabulary](logp/results/
 The log P baseline, hydrophobicity analyses and EE uncertainty analysis use the included simulation tables. Supply either or both options with one finite value per molecule, using the exact identifiers in `data/molecules.csv`.
 
 ```bash
-python -m ee.evaluate --logp data/logP.csv --errors data/errors.csv
+python -m ee.evaluate --logp data/logP_all_v7.csv --errors data/errors.csv
 ```
 
-- `data/logP.csv` contains columns `molecule,logP` with exactly the same corrected reference log P values as `data/logP_all_v7.csv`. The analysis averages by graph, fits the sigmoid on each fold's fit subset and reports attribution summaries below −2, from −2 through 3 inclusive, and above 3.
+- `data/logP_all_v7.csv` contains the corrected reference log P values, with columns `compound,logP,EE`. The analysis averages by graph, fits the sigmoid on each fold's fit subset and reports attribution summaries below −2, from −2 through 3 inclusive, and above 3.
 - `data/errors.csv` contains columns `molecule,EE_SE` with the framewise EE sample standard deviation divided by the square root of the valid frame count. Propagation to group means assumes independent trajectories.
 
 ### Spatial distributions and interaction energies
