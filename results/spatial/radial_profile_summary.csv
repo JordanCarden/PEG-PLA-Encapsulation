@@ -1,0 +1,4 @@
+region,n_graph_groups,peak_distance_A,peak_probability
+logP < -2,13,28.5,0.08721546382723076
+-2 <= logP <= 3,376,23.5,0.05402306749247211
+logP > 3,235,20.5,0.060863471895359574
