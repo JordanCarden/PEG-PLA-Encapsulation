@@ -1,0 +1,8 @@
+{
+  "candidate": "huber_loss",
+  "epochs": 34,
+  "n_graph_groups": 1200,
+  "selection": "mean validation MAE; median validation-selected epoch",
+  "single_model": true,
+  "ensemble": false
+}

@@ -1,0 +1,7 @@
+{
+  "candidate": "huber_loss",
+  "mean_validation_MAE": 0.553670996427536,
+  "OOF_MAE": 0.5757243633270264,
+  "OOF_RMSE": 1.1211997270584106,
+  "OOF_R2": 0.8191401064395905
+}

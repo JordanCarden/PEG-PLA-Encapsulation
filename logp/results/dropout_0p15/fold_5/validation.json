@@ -1,0 +1,7 @@
+{
+  "best_epoch": 58,
+  "epochs_run": 98,
+  "validation_MSE": 1.1299939155578613,
+  "validation_MAE": 0.6269145607948303,
+  "validation_R2": 0.8405386209487915
+}

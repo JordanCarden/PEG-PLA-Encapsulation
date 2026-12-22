@@ -1,0 +1,17 @@
+{
+  "config": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "weight_decay": 1e-05,
+    "max_epochs": 180,
+    "early_stopping_patience": 40,
+    "hidden_dim": 128,
+    "num_layers": 3,
+    "dropout": 0.1,
+    "node_dim": 5,
+    "num_bead_types": 158,
+    "embedding_dim": 32,
+    "edge_dim": 3,
+    "checkpoint_metric": "validation MAE"
+  }
+}

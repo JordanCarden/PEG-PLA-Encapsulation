@@ -1,0 +1,6 @@
+{
+  "selected": "huber_loss",
+  "mean_validation_MAE": 0.553670996427536,
+  "criterion": "minimum mean validation MAE",
+  "single_model": true
+}
